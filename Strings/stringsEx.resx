@@ -137,4 +137,12 @@
     <value>The dust settled!</value>
     <comment></comment>
   </data>
+  <data name="MSG_MAGNETIC_TERRAIN_START" xml:space="preserve">
+    <value>Magnetic energy pervaded the battlefield!</value>
+    <comment></comment>
+  </data>
+  <data name="MSG_MAGNETIC_TERRAIN_END" xml:space="preserve">
+    <value>The magnetic energy disappeared!</value>
+    <comment></comment>
+  </data>
 </root>

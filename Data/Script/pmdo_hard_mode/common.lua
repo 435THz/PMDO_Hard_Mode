@@ -73,7 +73,7 @@ HARD_MODE.FloorWeathers = {
 	psychic = {status = "psychic_terrain", weather = true},
     poison = {status = "acid_rain", weather = true},
 	rock = {status = "sandstorm", weather = true},
-    steel = nil, --TODO magnetic terrain
+    steel = {status = "magnetic_terrain", weather = true},
 	water = {status = "rain", weather = true},
 	typeless = {status = "clouds_overhead", weather = false},
 	-- type weather effect chance: 4/5
