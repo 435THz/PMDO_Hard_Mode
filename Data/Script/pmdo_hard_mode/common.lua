@@ -282,10 +282,11 @@ HARD_MODE.assignStrongerMoves = function(chara)
         local halfPP = false
         if chara.Fullness < 50 then halfPP = true end
         local movesets = SV.hard_mode_processed.Moves[chara.BaseForm.Species][chara.BaseForm.Form][prevSetString]
-        local moveset = movesets[1]
+        local mIdx = 1
         if HARD_MODE.isEliteEnemy(chara) then
-            moveset = moveset[2]
+            mIdx = 2
         end
+        local moveset = movesets[mIdx]
         for i, move in pairs(moveset) do
             if move ~= "" then
                 local enabled = true
@@ -325,8 +326,10 @@ HARD_MODE.assignStrongerMoves = function(chara)
     end
 
     local moveset = SV.hard_mode_processed.Moves[chara.BaseForm.Species][chara.BaseForm.Form][prevSetString]
-	-- PrintInfo("Moveset assigned to: "..chara.Name.." - Lv"..chara.Level.."\n"..
-    --    print_generated..": "..moveset[1].." - "..moveset[2].." - "..moveset[3].." - "..moveset[4])
+    -- print("Moveset assigned to: "..chara.Name.." - Lv"..chara.Level.."\n"..print_generated..": ")
+    -- for _, move in ipairs(moveset) do
+    --     print(move[1].." - "..move[2].." - "..move[3].." - "..move[4])
+    -- end
 end
 
 HARD_MODE.isEliteEnemy = function(chara)
