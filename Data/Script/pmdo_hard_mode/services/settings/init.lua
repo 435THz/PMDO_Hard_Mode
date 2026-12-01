@@ -11,7 +11,7 @@ function HardModeSettings:initialize()
             "IncreaseAISmartness",
             "IncreaseStats",
             "DungeonEffects",
-            --"PermanentLevelCap"
+            "PermanentLevelCap"
         }
         self.settingsData = {
             UpgradeMovesets = "Upgrade Movesets",
@@ -21,7 +21,7 @@ function HardModeSettings:initialize()
             IncreaseAISmartness = "Smarter Enemies",
             IncreaseStats = "Stat Increases",
             DungeonEffects = "Floor Weathers",
-            --PermanentLevelCap = "Permanent Level Cap"
+            PermanentLevelCap = "Permanent Level Cap"
         }
 
 end

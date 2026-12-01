@@ -12,8 +12,8 @@ Here is a list of all features of the mod. All of these can be toggled at any ti
  - **All Moves Enabled** - *Default: On* - All Pokémon will have all their moves enabled even if their spawn data would normally disable some of them. Turning it off will enforce the enabled slot limit on generated movesets, too.
  - **Smarter Enemies** - *Default: Off* - Swap out the AI of newly spawned Pokémon for smarter versions of their intended AI. This mod directly adds many of these upgraded AI plans. *Some of the smartest enemies may even be able to pathfind around traps during aggro*
  - **Stat Increases** - *Default: Off* - Pokémon spawning in a dungeon gain a number of temporary stat increases depending on their level. Higher stats have a higher chance to be boosted. These boosts disappear immediately if the Pokémon is recruited.
- - **Floor Weathers** - *Default: Off* - Whenever you reach a new floor, it may be affected by a map status that depends on the floor's Element. There is also a smaller chance to trigger more peculiar floor effects instead. *Not all elements currently have a weather associated with it. Those that do not will apply a weather that has no gameplay effects*
-
+ - **Floor Weathers** - *Default: Off* - Whenever you reach a new floor, it may be affected by a map status that depends on the floor's Element. There is also a smaller chance to trigger more peculiar floor effects instead.
+ - **Permanent Level Cap** - *Default: Off* - All dungeons will cap your level to the recommended level. Dunegons that do not normally reset you will never reset your moveset.
 ### Problems
  - When generating a new moveset for higher level Pokémon, the game may freeze for a moment. Hopefully it won't be too big of an issue during gameplay.
 
