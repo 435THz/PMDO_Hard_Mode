@@ -86,4 +86,9 @@
     <value>The magnetic energy disappeared!</value>
     <comment></comment>
   </data>
+  <data name="MSG_HARD_MODE_PERMADEATH_REMOVE" xml:space="preserve">
+    <value>{0} was removed because it had been defeated once already.</value>
+    <comment></comment>
+  </data>
+
 </root>

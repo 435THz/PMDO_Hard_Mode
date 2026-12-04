@@ -34,8 +34,45 @@ HARD_MODE.globals.dataIndices.Zones = _DATA.DataIndices[RogueEssence.Data.DataMa
 local pmdo_hard_mode_endDungeonDay = COMMON.EndDungeonDay
 function COMMON.EndDungeonDay(result, zoneId, structureId, mapId, entryId)
     SV.hard_mode_processed.Location = {Zone = "", Segment = -1, Floor = -1, DiffValue = -1, LevelCap = false}
+    if HARD_MODE.isPermadeath() then
+        if result ~= RogueEssence.Data.GameProgress.ResultType.Cleared and
+                result ~= RogueEssence.Data.GameProgress.ResultType.Rescue and
+                result ~= RogueEssence.Data.GameProgress.ResultType.Escaped then
+            for i = _DATA.Save.ActiveTeam.Players.Count-1, 0, -1 do
+                local char = GAME:GetPlayerPartyMember(i)
+                char.LuaData.NUZLOCKE_DEAD = true
+                if char ~= _DATA.Save.ActiveTeam.Leader then
+                    GAME:RemovePlayerTeam(i)
+                    GAME:AddPlayerAssembly(char)
+                end
+            end
+        end
+    end
     pmdo_hard_mode_endDungeonDay(result, zoneId, structureId, mapId, entryId)
 end
+
+local pmdo_hard_mode_showDestinationMenu = COMMON.ShowDestinationMenu
+function COMMON.ShowDestinationMenu(dungeon_entrances, ground_entrances, force_list, speaker, confirm_msg)
+    local invalid = 0
+    if HARD_MODE.isPermadeath() then
+        for i = _DATA.Save.ActiveTeam.Players.Count-1, 0, -1 do
+            local char = GAME:GetPlayerPartyMember(i)
+            if char.LuaData.NUZLOCKE_DEAD then
+                invalid = invalid + 1
+            end
+        end
+    end
+    if invalid<=0 then
+        pmdo_hard_mode_showDestinationMenu(dungeon_entrances, ground_entrances, force_list, speaker, confirm_msg)
+    else
+        UI:ResetSpeaker()
+        local verb = "have"
+        if invalid==1 then verb = "has" end
+	    UI:WaitShowDialogue(invalid.." of your party members "..verb.." been defeated in battle before.[pause=5] You must remove them from your party before you can enter a dungeon.")
+	    UI:WaitShowDialogue("Defeated Pokémon are shown to have [color=#ff0000]0/0[color] HP in their Features summary.")
+    end
+end
+
 
 HARD_MODE.AIUpgrade = {
     item_finder = "item_finder_smart",        -- smart action pick, keeps distance
@@ -127,6 +164,10 @@ end
 function HARD_MODE.HasQuicksave()
     local recordDir = RogueEssence.PathMod.ModSavePath(RogueEssence.Data.DataManager.SAVE_PATH, RogueEssence.Data.DataManager.QUICKSAVE_FILE_PATH);
     return System.IO.File.Exists(recordDir)
+end
+
+function HARD_MODE.isPermadeath()
+    return SV.Hard_Mode_Settings.NuzlockePermadeath ~= 0 and (SV.base_camp == nil or SV.base_camp.ExpositionComplete == nil or SV.base_camp.ExpositionComplete)
 end
 
 ---@param chara any the Character to build.
@@ -1026,4 +1067,16 @@ HARD_MODE.deepCopy = function(tbl)
         return copy
     end
     return deepcopy(tbl, {})
+end
+
+---Little debug secret. Removes the permadeath flag from all characters in the party, or just one if an index is given.
+---@param idx integer? if set, only the character at the given index will have the permadeath flag be unset.
+function clearDeath(idx)
+	if idx then
+		GAME:GetPlayerPartyMember(idx).LuaData.NUZLOCKE_DEAD = nil
+		return
+	end
+	for i = 0, _DATA.Save.ActiveTeam.Players.Count - 1, 1 do
+		GAME:GetPlayerPartyMember(i).LuaData.NUZLOCKE_DEAD = nil
+	end
 end

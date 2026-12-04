@@ -1,0 +1,39 @@
+﻿{
+"Version": "0.8.13.0",
+"Object": {
+"$type": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib],[RogueEssence.Data.EntrySummary, RogueEssence]], System.Private.CoreLib",
+"seed_reviver": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 4,
+"UsageType": 4,
+"States": [
+{
+"assembly": "PMDC, Version=0.8.13.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.EdibleState"
+},
+{
+"assembly": "PMDC, Version=0.8.13.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.SeedState"
+}
+],
+"MaxStack": 0,
+"CannotDrop": false,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Reviver Seed",
+"LocalTexts": {
+"fr": "Résugraine",
+"de": "Belebersamen",
+"it": "Revitalseme",
+"ko": "부활의씨앗",
+"ja": "ふっかつのタネ",
+"ja-jp": "ふっかつのタネ",
+"zh-hans": "复活之种"
+}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 7
+}
+}
+}

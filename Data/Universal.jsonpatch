@@ -83,6 +83,57 @@
           }
         }
       ]
+    },
+    "OnTurnEnds": {
+      "_t": "a",
+      "0": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+            "Script": "PermadeathCleanup",
+            "ArgTable": "{}"
+          }
+        }
+      ]
+    },
+    "OnDeaths": {
+      "_t": "a",
+      "2": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+            "Script": "HardModePermadeath",
+            "ArgTable": "{}"
+          }
+        }
+      ]
+    },
+    "OnMapRefresh": {
+      "_t": "a",
+      "0": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.RefreshScriptEvent, RogueEssence",
+            "Script": "PermadeathNoRescue",
+            "ArgTable": "{}"
+          }
+        }
+      ]
     }
   }
 }
