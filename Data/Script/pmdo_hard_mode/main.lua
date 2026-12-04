@@ -12,4 +12,4 @@
 -- Service Packages
 --------------------------------------------------------------------------------------------------------------
 require 'pmdo_hard_mode.services.settings'
--- require 'pmdo_hard_mode.services.lock_level'
+require 'pmdo_hard_mode.services.nuzlocke'
