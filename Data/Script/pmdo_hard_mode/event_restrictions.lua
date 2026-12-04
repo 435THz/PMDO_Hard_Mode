@@ -34,7 +34,7 @@ function ZONE_RULE_SCRIPT.LevelCapRuleEffect(zoneID, zoneSummary, args)
             RestrictCharLevel(_DATA.Save.ActiveTeam.Guests[i], zoneSummary.Level)
         end
         for i = 0, _DATA.Save.ActiveTeam.Assembly.Count-1, 1 do
-            _DATA.Save.ActiveTeam.MakeBackup(true, i)
+            _DATA.Save.ActiveTeam:MakeBackup(true, i)
             RestrictCharLevel(_DATA.Save.ActiveTeam.Assembly[i], zoneSummary.Level)
         end
     --[[}
