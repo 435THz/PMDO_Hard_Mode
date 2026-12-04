@@ -87,6 +87,10 @@ HARD_MODE.WeatherChances = {
 }
 
 local settingsList = {
+    NuzlockePermadeath = 0,          -- if true, a pokémon that gets knocked out is immediately warped out of the dungeon and is marked as unusable
+    NuzlockeRecruitLimit = 0,        -- if true, can only recruit 1 pokémon per zone
+    NuzlockeShinyClause = 0,         -- if true, shinies will never be restricted
+    NuzlockeAllowEscape = 1,         -- if true, allows escape orbs to be used
     UpgradeMovesets = 1,             -- if true, roll random powerful movesets for spawned pokémon
     MovesetLevelShift = 0,           -- let the moveset generator access moves that are this number of levels away from the pokémon's current level.
     ChangeMovesEveryFloor = 0,       -- if true, movesets are rerolled at every floor. If false, they are rerolled only after beginning a new adventure
