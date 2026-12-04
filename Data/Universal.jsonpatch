@@ -33,6 +33,40 @@
         }
       ]
     },
+    "BeforeTryActions": {
+      "_t": "a",
+      "0": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "NuzlockePreventEscape",
+            "ArgTable": "{}"
+          }
+        }
+      ]
+    },
+    "BeforeActions": {
+      "_t": "a",
+      "0": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.BattleScriptEvent, RogueEssence",
+            "Script": "NuzlockePreventEscape",
+            "ArgTable": "{}"
+          }
+        }
+      ]
+    },
     "OnTurnStarts": {
       "_t": "a",
       "0": [
