@@ -14,10 +14,12 @@ Here is a list of all features of the mod. All of these can be toggled at any ti
  - **Stat Increases** - *Default: Off* - Pokémon spawning in a dungeon gain a number of temporary stat increases depending on their level. Higher stats have a higher chance to be boosted. These boosts disappear immediately if the Pokémon is recruited.
  - **Floor Weathers** - *Default: Off* - Whenever you reach a new floor, it may be affected by a map status that depends on the floor's Element. There is also a smaller chance to trigger more peculiar floor effects instead.
  - **Permanent Level Cap** - *Default: Off* - All dungeons will cap your level to the recommended level. Dunegons that do not normally reset you will never reset your moveset.
-### Problems
- - When generating a new moveset for higher level Pokémon, the game may freeze for a moment. Hopefully it won't be too big of an issue during gameplay.
 
-### Future plans
- - Optionally reset to spawn moveset upon recruit
- - Add missing floor weathers
- - Level Cap setting
+### Nuzlocke Settings
+ - **Permadeath** - *Default: Off* - A Pokémon that gets knoced out will be warped out and permanently marked as defeated, and it will not be allowed in dungeons anymore. Reviver seeds will not work for the player anymore, either.
+ - **Limited Recruitment** - *Default: Off* - Only one Pokémon can be recruited per dungeon. If the dungeon is abandoned for any reason without recruiting anything, it will count as a failed encounter and no other Pokémon will be recruitable in that place.
+ - **Shiny Clause** - *Default: Off* - Only used if Limited Recruitment is on. Catching shinies will be allowed even if the current dungeon encounter is exhusted.
+ - **Allow Escape** - *Default: On* - Allows the use of Escape Orbs.
+
+### Known Issues
+ - When generating a new moveset for higher level Pokémon, the game may freeze for a moment. Hopefully it won't be too big of an issue during gameplay.
