@@ -34,6 +34,7 @@ HARD_MODE.globals.dataIndices.Zones = _DATA.DataIndices[RogueEssence.Data.DataMa
 local pmdo_hard_mode_endDungeonDay = COMMON.EndDungeonDay
 function COMMON.EndDungeonDay(result, zoneId, structureId, mapId, entryId)
     SV.hard_mode_processed.Location = {Zone = "", Segment = -1, Floor = -1, DiffValue = -1, LevelCap = false}
+    HARD_MODE._latestInvalid = nil
     if HARD_MODE.isPermadeath() then
         if result ~= RogueEssence.Data.GameProgress.ResultType.Cleared and
                 result ~= RogueEssence.Data.GameProgress.ResultType.Rescue and
@@ -53,23 +54,27 @@ end
 
 local pmdo_hard_mode_showDestinationMenu = COMMON.ShowDestinationMenu
 function COMMON.ShowDestinationMenu(dungeon_entrances, ground_entrances, force_list, speaker, confirm_msg)
-    local invalid = 0
+    local invalid = {}
     if HARD_MODE.isPermadeath() then
         for i = _DATA.Save.ActiveTeam.Players.Count-1, 0, -1 do
             local char = GAME:GetPlayerPartyMember(i)
             if char.LuaData.NUZLOCKE_DEAD then
-                invalid = invalid + 1
+                table.insert(invalid, char:GetDisplayName(false))
             end
         end
     end
-    if invalid<=0 then
+    if #invalid<=0 then
         pmdo_hard_mode_showDestinationMenu(dungeon_entrances, ground_entrances, force_list, speaker, confirm_msg)
     else
         UI:ResetSpeaker()
+        local invalidMons = STRINGS:CreateList(invalid)
         local verb = "have"
-        if invalid==1 then verb = "has" end
-	    UI:WaitShowDialogue(invalid.." of your party members "..verb.." been defeated in battle before.[pause=5] You must remove them from your party before you can enter a dungeon.")
-	    UI:WaitShowDialogue("Defeated Pokémon are shown to have [color=#ff0000]0/0[color] HP in their Features summary.")
+        if #invalid==1 then verb = "has" end
+        if invalidMons ~= HARD_MODE._latestInvalid then
+	        UI:WaitShowDialogue(invalidMons.." "..verb.." been defeated in battle before and cannot be brought in dungeons.")
+            HARD_MODE._latestInvalid = invalidMons
+        end
+        pmdo_hard_mode_showDestinationMenu({}, ground_entrances, force_list, speaker, confirm_msg)
     end
 end
 
