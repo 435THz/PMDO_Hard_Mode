@@ -33,7 +33,8 @@ function SINGLE_CHAR_SCRIPT.HardModeProcessCharacter(owner, ownerChar, context, 
 			print("Recruitable: "..tostring(not context.User.Unrecruitable))]]
 		end
 		SV.hard_mode_nuzlocke = SV.hard_mode_nuzlocke or {}
-		if not context.User.Unrecruitable and SV.Hard_Mode_Settings.NuzlockeRecruitLimit ~= 0 and SV.hard_mode_nuzlocke[_ZONE.CurrentZoneID] then
+		if not context.User.Unrecruitable and SV.Hard_Mode_Settings.NuzlockeRecruitLimit ~= 0 and SV.hard_mode_nuzlocke[_ZONE.CurrentZoneID] and
+			(SV.Hard_Mode_Settings.NuzlockeShinyClause == 0 or context.User.BaseForm.Skin == "normal") then
 			context.User.Unrecruitable = true
 		end
 	end
