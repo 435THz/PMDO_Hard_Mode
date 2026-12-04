@@ -67,6 +67,23 @@
         }
       ]
     },
+    "OnMapStarts": {
+      "_t": "a",
+      "5": [
+        {
+          "Key": {
+            "str": [
+              0
+            ]
+          },
+          "Value": {
+            "$type": "RogueEssence.Dungeon.SingleCharScriptEvent, RogueEssence",
+            "Script": "HardModeProcessCharacter",
+            "ArgTable": "{}"
+          }
+        }
+      ]
+    },
     "OnTurnStarts": {
       "_t": "a",
       "0": [
